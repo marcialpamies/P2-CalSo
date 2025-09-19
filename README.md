@@ -122,7 +122,11 @@ classDiagram
 
 ---
 
-## Ejercicio Propuesto
+## Ejercicios Propuestos
+
+Para la realización de los ejercicios (proponer casos de prueba JUnit5) tendremos que tener en cuenta la especificación de nuestro conjunto de clases. Podéis ver la especificación en el siguiente fichero:
+
+[Especificación de las clases](./docs/specification.md)
 
 ### 1. `RatingTest`
 - Verificar límites:  
