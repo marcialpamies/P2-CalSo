@@ -185,48 +185,42 @@ Para la realización de los ejercicios (proponer casos de prueba JUnit5) tendrem
 
 [Manual básico de JUnit 5](./docs/manual_JUnit5.md)
 
-### 1. `RatingTest`
-- Verificar límites:  
-  - `0` y `5.0` son válidos.  
-  - `-0.1` y `5.1` deben lanzar excepción.  
-- Verificar redondeo a un decimal (`4.76` → `4.8`).  
-
----
-
-### 2. `CourseByRatingComparatorTest`
-- Crear lista de cursos con distintos ratings.  
-- Orden esperado: descendente (`5.0`, `4.7`, `4.1`).  
-- Test de empate: si dos cursos tienen el mismo rating, se ordenan por `id`.  
-
----
-
-### 3. `TeacherEqualsContractTest`
-- Dos profesores con mismo `id` son iguales, aunque tengan distinto nombre.  
-- Profesores con distinto `id` son diferentes.  
-- Comprobar propiedades: reflexiva, simétrica, transitiva.  
-
----
-
-### 4. `TeacherRepositoryTest`
-- Usar el adapter `InMemoryRepositories`.  
-- Verificar que devuelve el profesor con mejor valoración en un turno.  
-
----
-
-## Ejercicios adicionales
-
-1. Implementar un **stub** de `CourseRepository` que devuelva cursos predefinidos y comprobar que el comparador selecciona correctamente el top.  
-2. Añadir un **mock** de `TeacherRepository` con Mockito y verificar interacciones (`verify`).  
-3. Crear un **test de regresión** para documentar el bug de `Rating.of(5.1)` y luego corregirlo.  
+### 1. Establecer el repositorio de versiones en un repositorio privado de GitHub del coordinador, establecer las ramas inidicadas en el apartado "Previo" e invitar al profesor.
+### 2. Desarrollar los casos del prueba que no se encuentren implementados de las clases del dominio marcadas.
+Se ha de dividir el trabajo entre los dos miembros del grupo de forma balanceada y seguir la dinámica de trabajo descrita en el apartado **"Previo"**. Se recuerda que cada miembro del grupo debe trabajar en su rama y hacer un commit después de la implementación de cada test.
+### 3. Documentar en el archivo README.md los errores detectados por los casos de prueba implementados en cada clase de prueba del paso anterior, comentando las modificaciones realizadas en el código de cada clase.
+Cada miembro trabajará en su rama con su propia versión del README.md (que será la misma para ambos inicialmente). Este apartado se puede realizar incorporando capturas, documentando textualmente o mediante una combinación de ambas.
+### 4.Implementar el stub (doble) de la clase `CourseRepository` ya que no disponemos de la implementación final del repositorio.
+El única función de este stub es la de servir de apoyo para realizar las pruebas de la clase `GetCoursesBySubjectAndLevelUseCase`, su implementación se desarrolla en su paquete asociado, según la arquitectura seleccionada, pero en la carpeta de test. De este modo mantendremos separados las clases de fuentes de aquelas que sólo tienen una función de prueba. Se hace contar que ese stub debe implementar el contrato establecido en la interface `ICourseRepository`y debe ser una simplificación de carácter artificia de dicho funcionamiento (no una implementación exacta). 
+Este apartado se debe realizar conjuntamente por ambos miembros pero cada uno de eloos realizará sus commits y push request a sus respectivas ramas.
+### 5. Implementar los casos de prueba de las clases `CourseByRatingComparator`y `GetCoursesBySubjectAndLevelUseCase`que se encuentren sin implementar en su clase de prueba.
+Los miembros del grupo realizarán la implentación de los casos de prueba de forma equiibrada y realizarán los commits y push a sus respectivas ramas.
+### 6. Documentar en el archivo README.md los errores detectados por los casos de prueba implementados en cada clase de prueba del paso anterior, comentando las modificaciones realizadas en el código de cada clase.
+Cada miembro trabajará en su rama con su propia versión del README.md (que será la misma para ambos inicialmente). Este apartado se puede realizar incorporando capturas, documentando textualmente o mediante una combinación de ambas.
+### 7 Unificar el contenido de las ramas en la rama main.
+### 8. Estudiar la covertura del conjunto total de pruebas implementadas
+Documentar en el README.md de la rama main la cobertura objetida por el plugin **EclEmma Java Code Coverage 3.1.10** con el total de las pruebas desarrolladas. Realizar una reflexión de cómo se podría mejorar la covertura, si fuera necesario.
 
 ---
 
 ## Entregables
 
-- Proyecto Maven comprimido (`formandera-practica1.zip`).  
-- Informe breve (máx. 1 pág.):  
-  - Errores detectados.  
-  - Casos de prueba diseñados.  
-  - Cobertura obtenida con EclEmma/JaCoCo.  
+- En el entregable de la tarea asociada a esta práctica en el aula virtual se indicará el enlace al repositorio de **GitHub** que contendrá: en la rama main el proyecto completo y la documentación en el README.md solicitada y, en las ramas personales la información sobre los commits/PR realizados por cada participante.
 
-**Fecha de entrega:** _(según indicación del docente)_
+**Fecha de entrega:** 10/11/2025
+
+---
+
+## Evaluación
+
+| Tarea                                                                                       | Descripción                                                                                                                                                    | Puntos         | Criterios de logro                                                                                                                                                                                          |
+| ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1. Configuración del repositorio (GitHub privado, ramas, invitación)**                    | Repositorio privado creado, ramas `main`, `member1`, `member2` establecidas, profesor invitado como colaborador.                                               | **1 punto**    | 1.0 = Todo correctamente configurado y accesible. <br> 0.5 = Repositorio creado pero falta alguna rama o la invitación. <br> 0 = No realizado.                                                              |
+| **2. Casos de prueba del dominio (Level, Rating, Teacher)**                                 | Implementación de todos los casos de prueba pendientes en clases de dominio. Trabajo dividido entre los miembros y commits tras cada test.                     | **2 puntos**   | 2.0 = Todos los tests implementados, commits granulares y balanceados. <br> 1.0 = Tests incompletos o mal repartidos. <br> 0.5 = Tests superficiales o commits poco frecuentes. <br> 0 = No realizado.      |
+| **3. Documentación inicial en README.md (errores detectados en dominio)**                   | README.md con errores detectados por los tests de dominio, documentación textual o con capturas. Cada miembro trabaja en su rama.                              | **1 punto**    | 1.0 = README detallado con errores identificados y ejemplos claros. <br> 0.5 = Documentación incompleta o poco clara. <br> 0 = No realizado.                                                                |
+| **4. Stub de `ICourseRepository`**                                                          | Implementación del `StubCourseRepository` en `src/test/java/...adapters/outbound`. Debe cumplir el contrato de la interfaz y permitir pruebas del caso de uso. | **1.5 puntos** | 1.5 = Stub correcto, separado en `test`, cumple el contrato y apoya los tests. <br> 1.0 = Stub implementado pero sin cubrir bien el contrato. <br> 0.5 = Stub parcial o mal ubicado. <br> 0 = No realizado. |
+| **5. Casos de prueba de `CourseByRatingComparator` y `GetCoursesBySubjectAndLevelUseCase`** | Implementación equilibrada de tests que detecten los errores intencionados (ascendente/descendente). Commits frecuentes.                                       | **2 puntos**   | 2.0 = Tests completos, balanceados y con commits por test. <br> 1.0 = Tests incompletos o repartidos de forma desigual. <br> 0.5 = Tests superficiales. <br> 0 = No realizado.                              |
+| **6. Documentación en README.md (errores detectados en comparator y use case)**             | Documentar en cada rama los errores detectados, capturas de ejecución de tests, comentarios de código.                                                         | **1 punto**    | 1.0 = Documentación clara, con ejemplos y/o capturas. <br> 0.5 = Documentación incompleta o superficial. <br> 0 = No realizado.                                                                             |
+| **7. Merge de ramas a `main` (Pull Requests)**                                              | Integración final de ramas en `main` mediante PRs. Resolución de conflictos si existen.                                                                        | **0.5 puntos** | 0.5 = PRs creados y merges exitosos. <br> 0.25 = Integración parcial. <br> 0 = No realizado.                                                                                                                |
+| **8. Cobertura de pruebas (EclEmma)**                                                       | Ejecución de cobertura total. Informe y reflexión añadidos en README.md de `main`.                                                                             | **1 punto**    | 1.0 = Informe incluido con reflexión crítica sobre cobertura. <br> 0.5 = Informe básico sin reflexión. <br> 0 = No realizado.                                                                               |
+
