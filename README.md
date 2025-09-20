@@ -1,4 +1,4 @@
-# Práctica 1  
+# Práctica 2  
 ## Pruebas Unitarias con JUnit 5 
 
 **Curso 2025/2026 – Calidad del Software**
@@ -47,77 +47,132 @@ flowchart TB
     subgraph Domain
         Course
         Teacher
-        Rating
         Level
-    end
-    
-    subgraph Application
-        Comparator[CourseByRatingComparator]
-        Ports[CourseRepository / TeacherRepository]
-    end
-    
-    subgraph Adapters
-        InMemory[InMemoryRepositories]
+        Rating
+        ICourseRepository
+        ITeacherRepository
     end
 
-    Course --> Rating
-    Teacher --> Level
-    Comparator --> Course
-    InMemory --> Course
-    InMemory --> Teacher
-    Application --> Ports
+    subgraph Application
+        IGetCoursesBySubjectAndLevel
+        UseCase[GetCoursesBySubjectAndLevelUseCase]
+        Comparator[CourseByRatingComparator]
+    end
+
+    subgraph Adapters
+        Inbound[GetCoursesBySubjectAndLevelService]
+        Outbound[StubCourseRepository *testing*]
+    end
+
+    %% Relaciones
 ```
+
+
 ## Dependencias entre clases bajo prueba
 
 ```mermaid
 classDiagram
-    class Rating {
-      -BigDecimal value
-      +of(double raw) Rating
-      +asBigDecimal() BigDecimal
-      +asDouble() double
+    class Course:::test {
+        +String id
+        +String subject
+        +Level level
+        +Rating rating
+        +boolean active
     }
 
-    class Course {
-      +String id
-      +String subject
-      +Level level
-      +Rating rating
-      +boolean active
+    class Level:::test {
+        +BEGINNER
+        +INTERMEDIATE
+        +ADVANCED
+        +toString()
+    }
+
+    class Rating:::test {
+        -BigDecimal value
+        +static of(double): Rating
+        +asBigDecimal(): BigDecimal
+        +asDouble(): double
+        +toString(): String
     }
 
     class Teacher {
-      -String id
-      -String name
-      +equals(Object)
-      +hashCode()
+        -String id
+        -String name
+        +id()
+        +name()
+        +equals(Object)
+        +hashCode()
     }
 
-    class CourseByRatingComparator {
-      +compare(Course a, Course b) int
+
+    class ICourseRepository {
+        +findBySubjectAndLevel(String, Level): List<Course>
     }
 
-    class CourseRepository {
-      +findBySubjectAndLevel(subject, level)
+    class ITeacherRepository {
+        +findTopByCourseAndShiftOrderedByRatingDesc(String, String): Optional<Teacher>
     }
 
-    class TeacherRepository {
-      +findTopByCourseAndShiftOrderedByRatingDesc(courseId, shift)
+    class IGetCoursesBySubjectAndLevel {
+        +execute(String, Level): List<Course>
     }
 
-    Rating <.. Course
-    Level <.. Course
-    CourseByRatingComparator --> Course
-    TeacherRepository --> Teacher
-    CourseRepository --> Course
+    class GetCoursesBySubjectAndLevelUseCase:::test {
+        -ICourseRepository courseRepository
+        +execute(String, Level): List<Course>
+    }
+
+    class CourseByRatingComparator:::test {
+        +compare(Course, Course): int
+    }
+
+    class GetCoursesBySubjectAndLevelService {
+        -IGetCoursesBySubjectAndLevel useCase
+        +getCourses(String, Level): List<Course>
+    }
+
+
+    %% Dependencias
+    Course --> Level
+    Course --> Rating
+    IGetCoursesBySubjectAndLevel <|-- GetCoursesBySubjectAndLevelUseCase
+    ICourseRepository <|-- StubCourseRepository
+    GetCoursesBySubjectAndLevelUseCase ..> ICourseRepository
+    GetCoursesBySubjectAndLevelUseCase --> CourseByRatingComparator
+    GetCoursesBySubjectAndLevelService ..> IGetCoursesBySubjectAndLevel
+
+    classDef test fill:#ffcccc, stroke:#ff0000, stroke-width:2px;
+
 ```
 
 ---
 
 ## Previo
+- Crear un respositorio privado de **GitHub** con el nombre CalSo-25-26-P2
+- Crear un **README.md** que indique el **nombre, apellidos y correo um** de los miembros del proyecto.
+- Crear una rama para cada uno de los miembros identificada por siguiente secuencia: *inicialesNombreApellidos_P2*. De este modo se tendrán tres ramas (main, ABC_P2 y DEF_P2). Cada miembro trabajará en su rama y antes de la entrega se realizará un Pull Request (PR) desde sub rama personal a la rama main.
+  
+  ```mermaid
+  flowchart TB
+    subgraph Local_Workspaces
+        A1[Miembro 1<br>Commit tras cada test incorporado] --> A2[Push a rama member1]
+        B1[Miembro 2<br>Commit tras cada test incorporado] --> B2[Push a rama member2]
+    end
 
+    subgraph Remote_Repository[GitHub Repository]
+        M[main]
+        R1[branch: member1]
+        R2[branch: member2]
+    end
+
+    A2 --> R1
+    B2 --> R2
+
+    R1 -->|Pull Request + Review| M
+    R2 -->|Pull Request + Review| M
+
+  ``` 
 - **JUnit 5**: el proyecto Maven ya incluye la dependencia.  
-- **Mockito**: para mocks e inyección de dependencias simuladas.  
 - **EclEmma**: ejecuta con *Coverage As >> JUnit Test* para ver las líneas cubiertas en verde/rojo.  
 
 ---
