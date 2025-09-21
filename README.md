@@ -46,33 +46,34 @@ La plataforma **Formandera.com** gestiona cursos, profesores y valoraciones. Que
 flowchart TB
     subgraph Domain
         Course
-        Teacher
-        Level
-        Rating
-        ICourseRepository
-        ITeacherRepository
+        Teacher:::test
+        Level:::test
+        Rating:::test
+        *ICourseRepository*
+        *ITeacherRepository*
     end
 
     subgraph Application
-        IGetCoursesBySubjectAndLevel
-        UseCase[GetCoursesBySubjectAndLevelUseCase]
-        Comparator[CourseByRatingComparator]
+        *IGetCoursesBySubjectAndLevel*
+        UseCase[GetCoursesBySubjectAndLevelUseCase]:::test
+        Comparator[CourseByRatingComparator]:::test
     end
 
     subgraph Adapters
         Inbound[GetCoursesBySubjectAndLevelService]
-        Outbound[StubCourseRepository *testing*]
+        Outbound[StubCourseRepository *testing*]:::impl
     end
 
-    %% Relaciones
+classDef test fill:#ffcccc, stroke:#ff0000, stroke-width:2px;
+classDef impl fill:#ccffcc, stroke:#00ff00, stroke-width:2px;
 ```
-
+Las clases marcadas de color rojo son auqellas que son objeto de las pruebas unitarias en esta práctica y la marcada de color verde representa un clase que actúa como doble necesaria para la ejecución de pruebas unitarias.
 
 ## Dependencias entre clases bajo prueba
 
 ```mermaid
 classDiagram
-    class Course:::test {
+    class Course {
         +String id
         +String subject
         +Level level
@@ -95,7 +96,7 @@ classDiagram
         +toString(): String
     }
 
-    class Teacher {
+    class Teacher:::test {
         -String id
         -String name
         +id()
@@ -104,17 +105,19 @@ classDiagram
         +hashCode()
     }
 
-
     class ICourseRepository {
-        +findBySubjectAndLevel(String, Level): List<Course>
+        <<interface>>
+        +findBySubjectAndLevel(String, Level): List<Course>*
     }
 
     class ITeacherRepository {
-        +findTopByCourseAndShiftOrderedByRatingDesc(String, String): Optional<Teacher>
+        <<interface>>
+        +findTopByCourseAndShiftOrderedByRatingDesc(String, String): Optional<Teacher>*
     }
 
     class IGetCoursesBySubjectAndLevel {
-        +execute(String, Level): List<Course>
+        <<interface>>
+        +execute(String, Level): List<Course>*
     }
 
     class GetCoursesBySubjectAndLevelUseCase:::test {
@@ -131,6 +134,10 @@ classDiagram
         +getCourses(String, Level): List<Course>
     }
 
+    class StubCourseRepository:::impl{
+      +findBySubjectAndLevel(String, Level): List<Course>
+    }
+
 
     %% Dependencias
     Course --> Level
@@ -142,8 +149,11 @@ classDiagram
     GetCoursesBySubjectAndLevelService ..> IGetCoursesBySubjectAndLevel
 
     classDef test fill:#ffcccc, stroke:#ff0000, stroke-width:2px;
+    classDef impl fill:#ccffcc, stroke:#00ff00, stroke-width:2px;
 
 ```
+Las clases marcadas de color rojo son auqellas que son objeto de las pruebas unitarias en esta práctica y la marcada de color verde representa un clase que actúa como doble necesaria para la ejecución de pruebas unitarias.
+Es importante observar el uso de las interfaces para aislar (abstraer) las dependencias de otras clases y favorecer el sistema de pruebas. 
 
 ---
 
@@ -186,6 +196,14 @@ Para la realización de los ejercicios (proponer casos de prueba JUnit5) tendrem
 [Manual básico de JUnit 5](./docs/manual_JUnit5.md)
 
 [Uso de Hamcrest con JUnit 5](./docs/hamcrest_manual.md)
+
+### IMPORTANTE:
+
+Abordaremos las pruebas de unidad comenzando por las capas más profundas de la arquitectura (modelo) e iremos desplazando nuestro interés hacia las capas de aplicación e infraestructura. Tengase en cuenta que las pruebas se deben implementar pensando en la especificación ya que si pensamos en el código implementado podemos cometer el error de validar un código que no responde a la especificación original.
+
+Observese que para las pruebas unitarias de `GetCoursesBySubjectAndLevelUseCase` se precisa de la clase `CourseRepository`que no se encuentra implementada (solo disponemos de su interface) por lo que se hace necesaria la implementación de un *stub* que simule la implementación de la funcionalidad mínima de dicho repositorio para poder realizar las pruebas unitarias de la clase implementada (`GetCoursesBySubjectAndLevelUseCase`).
+
+---
 
 ### 1. Establecer el repositorio de versiones en un repositorio privado de GitHub del coordinador, establecer las ramas inidicadas en el apartado "Previo" e invitar al profesor.
 ### 2. Desarrollar los casos del prueba que no se encuentren implementados de las clases del dominio marcadas.
