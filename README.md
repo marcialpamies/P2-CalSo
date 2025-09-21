@@ -191,11 +191,10 @@ Es importante observar el uso de las interfaces para aislar (abstraer) las depen
 
 Para la realización de los ejercicios (proponer casos de prueba JUnit5) tendremos que tener en cuenta la especificación de nuestro conjunto de clases y el manual de uso básico de JUnit 5. Podéis ver la información en los siguientes ficheros:
 
-[Especificación de las clases](./docs/specification.md)
-
-[Manual básico de JUnit 5](./docs/manual_JUnit5.md)
-
-[Uso de Hamcrest con JUnit 5](./docs/hamcrest_manual.md)
+1. [Especificación de las clases del proyecto](./docs/specification.md)
+2. [Manual básico de JUnit 5](./docs/manual_JUnit5.md)
+3. [Uso de Hamcrest con JUnit 5](./docs/hamcrest_manual.md)
+4. [Crear y ejecutar casos de prueba](./docs/Crear_y_ejecutar_tests.md)
 
 ### IMPORTANTE:
 
