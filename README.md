@@ -73,6 +73,20 @@ Las clases marcadas de color rojo son auqellas que son objeto de las pruebas uni
 
 ```mermaid
 classDiagram
+   class ITeacherRepository {
+        <<interface>>
+        +findTopByCourseAndShiftOrderedByRatingDesc(String, String): Optional < Teacher >*
+    }
+
+    class Teacher:::test {
+        -String id
+        -String name
+        +id()
+        +name()
+        +equals(Object)
+        +hashCode()
+    }
+
     class Course {
         +String id
         +String subject
@@ -96,33 +110,19 @@ classDiagram
         +toString(): String
     }
 
-    class Teacher:::test {
-        -String id
-        -String name
-        +id()
-        +name()
-        +equals(Object)
-        +hashCode()
-    }
-
     class ICourseRepository {
         <<interface>>
-        +findBySubjectAndLevel(String, Level): List<Course>*
-    }
-
-    class ITeacherRepository {
-        <<interface>>
-        +findTopByCourseAndShiftOrderedByRatingDesc(String, String): Optional<Teacher>*
+        +findBySubjectAndLevel(String, Level): List< Course >*
     }
 
     class IGetCoursesBySubjectAndLevel {
         <<interface>>
-        +execute(String, Level): List<Course>*
+        +execute(String, Level): List< Course >*
     }
 
     class GetCoursesBySubjectAndLevelUseCase:::test {
         -ICourseRepository courseRepository
-        +execute(String, Level): List<Course>
+        +execute(String, Level): List< Course >
     }
 
     class CourseByRatingComparator:::test {
@@ -131,19 +131,21 @@ classDiagram
 
     class GetCoursesBySubjectAndLevelService {
         -IGetCoursesBySubjectAndLevel useCase
-        +getCourses(String, Level): List<Course>
+        +getCourses(String, Level): List< Course >
     }
 
     class StubCourseRepository:::impl{
-      +findBySubjectAndLevel(String, Level): List<Course>
+      +findBySubjectAndLevel(String, Level): List< Course >
     }
 
 
     %% Dependencias
+    ITeacherRepository --> Teacher
+    ICourseRepository --> Course
     Course --> Level
     Course --> Rating
-    IGetCoursesBySubjectAndLevel <|-- GetCoursesBySubjectAndLevelUseCase
-    ICourseRepository <|-- StubCourseRepository
+    IGetCoursesBySubjectAndLevel <|.. GetCoursesBySubjectAndLevelUseCase
+    ICourseRepository <|.. StubCourseRepository
     GetCoursesBySubjectAndLevelUseCase ..> ICourseRepository
     GetCoursesBySubjectAndLevelUseCase --> CourseByRatingComparator
     GetCoursesBySubjectAndLevelService ..> IGetCoursesBySubjectAndLevel
