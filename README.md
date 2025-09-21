@@ -213,14 +213,61 @@ Documentar en el README.md de la rama main la cobertura objetida por el plugin *
 
 ## Evaluación
 
-| Tarea                                                                                       | Descripción                                                                                                                                                    | Puntos         | Criterios de logro                                                                                                                                                                                          |
-| ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **1. Configuración del repositorio (GitHub privado, ramas, invitación)**                    | Repositorio privado creado, ramas `main`, `member1`, `member2` establecidas, profesor invitado como colaborador.                                               | **1 punto**    | 1.0 = Todo correctamente configurado y accesible. <br> 0.5 = Repositorio creado pero falta alguna rama o la invitación. <br> 0 = No realizado.                                                              |
-| **2. Casos de prueba del dominio (Level, Rating, Teacher)**                                 | Implementación de todos los casos de prueba pendientes en clases de dominio. Trabajo dividido entre los miembros y commits tras cada test.                     | **2 puntos**   | 2.0 = Todos los tests implementados, commits granulares y balanceados. <br> 1.0 = Tests incompletos o mal repartidos. <br> 0.5 = Tests superficiales o commits poco frecuentes. <br> 0 = No realizado.      |
-| **3. Documentación inicial en README.md (errores detectados en dominio)**                   | README.md con errores detectados por los tests de dominio, documentación textual o con capturas. Cada miembro trabaja en su rama.                              | **1 punto**    | 1.0 = README detallado con errores identificados y ejemplos claros. <br> 0.5 = Documentación incompleta o poco clara. <br> 0 = No realizado.                                                                |
-| **4. Stub de `ICourseRepository`**                                                          | Implementación del `StubCourseRepository` en `src/test/java/...adapters/outbound`. Debe cumplir el contrato de la interfaz y permitir pruebas del caso de uso. | **1.5 puntos** | 1.5 = Stub correcto, separado en `test`, cumple el contrato y apoya los tests. <br> 1.0 = Stub implementado pero sin cubrir bien el contrato. <br> 0.5 = Stub parcial o mal ubicado. <br> 0 = No realizado. |
-| **5. Casos de prueba de `CourseByRatingComparator` y `GetCoursesBySubjectAndLevelUseCase`** | Implementación equilibrada de tests que detecten los errores intencionados (ascendente/descendente). Commits frecuentes.                                       | **2 puntos**   | 2.0 = Tests completos, balanceados y con commits por test. <br> 1.0 = Tests incompletos o repartidos de forma desigual. <br> 0.5 = Tests superficiales. <br> 0 = No realizado.                              |
-| **6. Documentación en README.md (errores detectados en comparator y use case)**             | Documentar en cada rama los errores detectados, capturas de ejecución de tests, comentarios de código.                                                         | **1 punto**    | 1.0 = Documentación clara, con ejemplos y/o capturas. <br> 0.5 = Documentación incompleta o superficial. <br> 0 = No realizado.                                                                             |
-| **7. Merge de ramas a `main` (Pull Requests)**                                              | Integración final de ramas en `main` mediante PRs. Resolución de conflictos si existen.                                                                        | **0.5 puntos** | 0.5 = PRs creados y merges exitosos. <br> 0.25 = Integración parcial. <br> 0 = No realizado.                                                                                                                |
-| **8. Cobertura de pruebas (EclEmma)**                                                       | Ejecución de cobertura total. Informe y reflexión añadidos en README.md de `main`.                                                                             | **1 punto**    | 1.0 = Informe incluido con reflexión crítica sobre cobertura. <br> 0.5 = Informe básico sin reflexión. <br> 0 = No realizado.                                                                               |
+La evaluación se realilzará de forma individual y colectiva y podrá sufrir modificaciones en función de la participación de los miembros del grupo, el reparto de las tareas de la práctica y/o la configuración del repositorio (privado, acceso profesor...)
+
+--
+
+**Casos de prueba de dominio (Level, Rating, Teacher) – 2.5 puntos**
+
+2.0: Todos los tests implementados y correctos.
+
+1.0: Tests incompletos o superficiales.
+
+0: No realizado.
+
+**Documentación inicial en README.md (errores detectados en dominio) – 1 punto**
+
+1.0: README describe claramente los errores detectados y la forma en la que se han resuelto.
+
+0.5: Documentación incompleta.
+
+0: No realizado.
+
+**Stub de ICourseRepository – 1.5 puntos**
+
+1.5: Stub correcto en carpeta test, cumple contrato.
+
+1.0: Stub implementado pero incompleto.
+
+0: No realizado.
+
+**Casos de prueba de CourseByRatingComparator y GetCoursesBySubjectAndLevelUseCase – 2.5 puntos**
+
+2.0: Tests completos y funcionales.
+
+1.0: Tests incompletos o superficiales.
+
+0: No realizado.
+
+**Documentación en README.md – 1 punto**
+
+1.0: Documentación clara de los errores detectados y la forma en la que se han resuelto.
+
+0.5: Documentación incompleta.
+
+0: No realizado.
+
+**Merge de ramas en main – 0.5 puntos**
+
+0.5: Ramas unificadas con PRs correctamente.
+
+0: No realizado.
+
+**Cobertura de pruebas con EclEmma – 1 punto**
+
+1.0: Informe de cobertura con reflexión.
+
+0.5: Informe sin reflexión.
+
+0: No realizado.                                                             |
 
