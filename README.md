@@ -185,6 +185,8 @@ Para la realización de los ejercicios (proponer casos de prueba JUnit5) tendrem
 
 [Manual básico de JUnit 5](./docs/manual_JUnit5.md)
 
+[Uso de Hamcrest con JUnit 5](./docs/hamcrest_manual.md)
+
 ### 1. Establecer el repositorio de versiones en un repositorio privado de GitHub del coordinador, establecer las ramas inidicadas en el apartado "Previo" e invitar al profesor.
 ### 2. Desarrollar los casos del prueba que no se encuentren implementados de las clases del dominio marcadas.
 Se ha de dividir el trabajo entre los dos miembros del grupo de forma balanceada y seguir la dinámica de trabajo descrita en el apartado **"Previo"**. Se recuerda que cada miembro del grupo debe trabajar en su rama y hacer un commit después de la implementación de cada test.
