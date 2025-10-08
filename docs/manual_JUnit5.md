@@ -2,16 +2,30 @@
 
 ## Índice
 
-1. Introducción  
-2. Declaración en `pom.xml`  
-3. Anotaciones comunes de JUnit 5  
-4. Diseño de los casos de prueba  
-   1. Casos aislados / atómicos  
-   2. Casos parametrizados  
-5. Asserts básicos
-6. Asertos para métodos que lanzan excepciones
-7. Mensajes personalizados en los asertos  
-8. Recursos adicionales
+- [1. Introducción](#1-introducción)
+- [2. Declaración en pom.xml](#2-declaración-en-pomxml)
+- [3. Anotaciones comunes de JUnit 5](#3-anotaciones-comunes-de-junit-5)
+  - [3.1 Ejemplos prácticos de uso de anotaciones](#31-ejemplos-prácticos-de-uso-de-anotaciones)
+    - [@BeforeAll](#beforeall)
+    - [@BeforeEach](#beforeeach)
+    - [@ParameterizedTest](#parameterizedtest)
+    - [@CsvSource](#csvsource)
+    - [@MethodSource](#methodsource)
+- [4. Diseño de los casos de prueba](#4-diseño-de-los-casos-de-prueba)
+  - [4.1 Casos aislados / atómicos](#41-casos-aislados--atómicos)
+  - [4.2 Casos parametrizados](#42-casos-parametrizados)
+- [5. Asertos básicos](#5-asertos-básicos)
+  - [¿Qué se pretende con los asertos?](#qué-se-pretende-con-los-asertos)
+  - [Principios de uso](#principios-de-uso)
+- [6. Asertos para métodos que lanzan excepciones](#6-asertos-para-métodos-que-lanzan-excepciones)
+  - [6.1 Cuando se espera que se lance una excepción](#61-cuando-se-espera-que-se-lance-una-excepción)
+  - [6.2 Cuando no se espera ninguna excepción](#62-cuando-no-se-espera-ninguna-excepción)
+  - [6.3 Buenas prácticas](#63-buenas-prácticas)
+- [7. Mensajes personalizados en los asertos](#7-mensajes-personalizados-en-los-asertos)
+  - [Finalidad de la personalización](#finalidad-de-la-personalización)
+  - [Forma de uso](#forma-de-uso)
+  - [Ejemplos](#ejemplos)
+- [8. Recursos adicionales](#8-recursos-adicionales)
 
 ---
 
@@ -95,7 +109,7 @@ Ejemplo:
 - `@ParameterizedTest`: permite ejecutar la prueba varias veces con distintos parámetros.  
 - `@ValueSource`, `@CsvSource`, `@MethodSource`: fuentes para los valores en pruebas parametrizadas.  
 - `@BeforeEach`, `@AfterEach`: se ejecutan antes/después de cada prueba.  
-- `@BeforeAll`, `@AfterAll`: se ejecutan una sola vez al inicio/final de la clase de pruebas. Es `static` salvo que uses `@TestInstance(Lifecycle.PER_CLASS)`.  
+- `@BeforeAll`, `@AfterAll`: se ejecutan una sola vez (al inicio o al final de la clase de pruebas). Son `static` salvo que uses `@TestInstance(Lifecycle.PER_CLASS)`.  
 - `@DisplayName`: permite dar nombres legibles o descriptivos a métodos/clases de prueba.  
 - `@Tag`: para etiquetar pruebas.  
 - `@Disabled`: para deshabilitar pruebas temporalmente.  
@@ -254,7 +268,7 @@ Los **asertos** (`asserts`) son el corazón de una prueba unitaria en JUnit.
 Su papel es **verificar que el resultado real producido por el código bajo prueba coincide con el resultado esperado**.  
 
 ### ¿Qué se pretende con los asertos?
-- **Validar el comportamiento esperado**: confirmar que una función devuelve el valor correcto o lanza la excepción adecuada.  
+- **válidar el comportamiento esperado**: confirmar que una función devuelve el valor correcto o lanza la excepción adecuada.  
 - **Detectar errores rápidamente**: si el código cambia y rompe el contrato definido por los tests, los asertos fallarán.  
 - **Documentar la intención**: cada aserto explica de manera implícita cuál es la regla de negocio que se debe cumplir.  
 - **Asegurar la calidad y la regresión**: los asertos actúan como un “sistema de alarma” cuando algo que funcionaba deja de hacerlo tras un cambio.  
@@ -277,15 +291,15 @@ Su papel es **verificar que el resultado real producido por el código bajo prue
 | `assertNotSame(unexpected, actual)` | Que no sean la misma instancia. | `assertNotSame(obj1, obj2);` |
 | `assertArrayEquals(expectedArray, actualArray)` | Comparar arrays elemento a elemento. | `assertArrayEquals(new int[]{1,2,3}, arr);` |
 | `assertThrows(ExceptionClass.class, executable)` | Verificar que se lance una excepción concreta. | `assertThrows(IllegalArgumentException.class, () -> foo(null));` |
-| `assertDoesNotThrow(executable)` | Verificar que no lance excepción. | `assertDoesNotThrow(() -> parser.parse("texto valido"));` |
-| `assertAll(...)` | Agrupar varias aserciones para ejecutarlas todas y reportar todos los fallos. | `java assertAll("Persona valida",` <br> ` () -> assertEquals("Juan", p.getNombre()),` <br> ` () -> assertTrue(p.getEdad() > 0)`<br>`);` |
+| `assertDoesNotThrow(executable)` | Verificar que no lance excepción. | `assertDoesNotThrow(() -> parser.parse("texto válido"));` |
+| `assertAll(...)` | Agrupar varias aserciones para ejecutarlas todas y reportar todos los fallos. | `java assertAll("Persona válida",` <br> ` () -> assertEquals("Juan", p.getNombre()),` <br> ` () -> assertTrue(p.getEdad() > 0)`<br>`);` |
 
 ---
 
 ## 6. Asertos para métodos que lanzan excepciones
 
 En muchas ocasiones, lo que queremos comprobar en una prueba no es el valor devuelto por un método, sino **que dicho método lance (o no lance) una excepción concreta**.  
-Esto es especialmente útil para validar **precondiciones** (ej. divisiones entre cero, acceso a recursos inexistentes, operaciones no permitidas).
+Esto es especialmente útil para válidar **precondiciones** (ej. divisiones entre cero, acceso a recursos inexistentes, operaciones no permitidas).
 
 ### Singularidad de este tipo de tests
 - Un método puede tener un **resultado válido** o bien **interrumpir su ejecución con una excepción**.  
@@ -300,8 +314,8 @@ Esto es necesario porque:
 
 1. **Se precisa diferir la ejecución**: JUnit 5 necesita “guardar” el bloque de código y decidir **cuándo y cómo ejecutarlo** dentro del assert.  
    - Si invocáramos el método directamente, la excepción saltaría *antes* de que el framework pueda comprobarla.  
-2. **Por claridad y expresividad**: al envolver la llamada en una lambda (`() -> ...`), queda claro qué bloque de código se está validando.  
-3. **Por compatibilidad con interfaces funcionales**: JUnit 5 espera un `Executable` (interfaz funcional de JUnit 5), que se implementa de forma natural con una lambda en Java 8+.  
+2. **Por claridad y expresividad**: al envolver la llamada en una lambda (`() -> ...`), queda claro qué bloque de código se está válidando.  
+3. **Por compatibilidad con interfaces funcionales**: JUnit 5 espera un `Executable` (una interfaz funcional de JUnit 5), que se implementa de forma natural con una lambda en Java 8+.  
 
 **Ejemplo incorrecto (no usar):**
 
@@ -315,7 +329,7 @@ assertThrows(ArithmeticException.class, calc.divide(10, 0));
 Si diferimos la llamada al método `calc.divide`dentro de una llamada *lambda* el aserto compila y se obtiene lo esperado.
 
 ```java
-// ✅ La llamada está diferida dentro de la lambda
+// La llamada está diferida dentro de la lambda
 assertThrows(ArithmeticException.class, () -> calc.divide(10, 0));
 ```
 
@@ -346,7 +360,7 @@ void given_null_name_when_createUser_then_throw_illegalArgumentException() {
 
 Se usa `assertDoesNotThrow`, pasando el bloque de código a verificar.
 
-**Ejemplo 1: división por cero**
+**Ejemplo 1: división con números válidos**
 
 ```java
 @Test
@@ -372,7 +386,7 @@ void given_valid_name_when_createUser_then_not_throw_exception() {
 
 2. Una única expectativa por prueba: no mezclar casos donde se espera excepción y donde no en el mismo método de test.
 
-3. Usar lambdas cortas: nunca llamar al método directamente en el assertThrows, sino dentro de un () -> ....
+3. Usar lambdas cortas: nunca llamar al método directamente en `assertThrows`, sino dentro de un () -> ....
 
 ## 7. Mensajes personalizados en los asertos
 
@@ -416,7 +430,7 @@ void given_new_user_when_created_then_should_be_active() {
 @Test
 void given_invalid_email_when_createUser_then_throw_exception() {
     assertThrows(IllegalArgumentException.class,
-        () -> new User("Ana", "correo_invalido"),
+        () -> new User("Ana", "correo_inválido"),
         "Debe lanzarse IllegalArgumentException si el email no es válido"
     );
 }
@@ -426,9 +440,9 @@ void given_invalid_email_when_createUser_then_throw_exception() {
 
 ```java
 @Test
-void given_person_when_created_then_validate_fields() {
+void given_person_when_created_then_válidate_fields() {
     Person p = new Person("Juan", 30);
-    assertAll("Validar datos de la persona",
+    assertAll("válidar datos de la persona",
         () -> assertEquals("Juan", p.getName(), "El nombre debe ser Juan"),
         () -> assertEquals(30, p.getAge(), "La edad debe ser 30"),
         () -> assertTrue(p.isActive(), "La persona debe estar activa al crearse")
@@ -438,6 +452,6 @@ void given_person_when_created_then_validate_fields() {
 
 ---
 
-## 7. Recursos adicionales
+## 8. Recursos adicionales
 
 - Guía oficial de JUnit 5: [JUnit 5 User Guide](https://docs.junit.org/current/user-guide/)  
