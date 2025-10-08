@@ -89,7 +89,7 @@ flowchart TB
 classDef test fill:#ffcccc, stroke:#ff0000, stroke-width:2px;
 classDef impl fill:#ccffcc, stroke:#00ff00, stroke-width:2px;
 ```
-Las clases marcadas de color rojo son auqellas que son objeto de las pruebas unitarias en esta práctica y la marcada de color verde representa un clase que actúa como doble necesaria para la ejecución de pruebas unitarias.
+Las clases marcadas en color rojo son auqellas que son objeto de las pruebas unitarias en esta práctica y la marcada de color verde representa un clase que actúa como doble necesaria para la ejecución de pruebas unitarias.
 
 ## Dependencias entre clases bajo prueba
 
