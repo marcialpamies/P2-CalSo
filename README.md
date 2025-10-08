@@ -256,9 +256,9 @@ Documentar en el README.md de la rama main la cobertura obtenida por el plugin *
 
 ## Evaluación
 
-La evaluación se realizará de forma individual y colectiva y podrá sufrir modificaciones en función de la participación de los miembros del grupo, el reparto de las tareas de la práctica y/o la configuración del repositorio (privado, acceso del profesor...)
+La evaluación se realizará de forma individual y colectiva, y podrá modificarse según la participación de los miembros, el reparto de tareas y/o la configuración del repositorio (privado, acceso del profesor...)
 
---
+---
 
 **Casos de prueba de dominio (Level, Rating, Teacher) – 2.5 puntos**
 
