@@ -14,14 +14,14 @@
 - [Dependencias entre clases bajo prueba](#dependencias-entre-clases-bajo-prueba)
 - [Previo](#previo)
 - [Ejercicios propuestos](#ejercicios-propuestos)
-  1. [Repositorio GitHub y ramas](#1-establecer-el-repositorio-de-versiones-en-un-repositorio-privado-de-github-del-coordinador-establecer-las-ramas-inidicadas-en-el-apartado-previo-e-invitar-al-profesor)
+  1. [Repositorio GitHub y ramas](#1-establecer-el-repositorio-de-versiones-en-un-repositorio-privado-de-github-del-coordinador-establecer-las-ramas-indicadas-en-el-apartado-previo-e-invitar-al-profesor)
   2. [Casos de prueba del dominio](#2-desarrollar-los-casos-del-prueba-que-no-se-encuentren-implementados-de-las-clases-del-dominio-marcadas)
   3. [Documentación de errores en README.md (dominio)](#3-documentar-en-el-archivo-readmemd-los-errores-detectados-por-los-casos-de-prueba-implementados-en-cada-clase-de-prueba-del-paso-anterior-comentando-las-modificaciones-realizadas-en-el-código-de-cada-clase)
   4. [Implementación del Stub `CourseRepository`](#4implementar-el-stub-doble-de-la-clase-courserepository-ya-que-no-disponemos-de-la-implementación-final-del-repositorio)
   5. [Casos de prueba `CourseByRatingComparator` y `GetCoursesBySubjectAndLevelUseCase`](#5-implementar-los-casos-de-prueba-de-las-clases-coursebyratingcomparatory-getcoursesbysubjectandlevelusecaseque-se-encuentren-sin-implementar-en-su-clase-de-prueba)
   6. [Documentación de errores en README.md (aplicación)](#6-documentar-en-el-archivo-readmemd-los-errores-detectados-por-los-casos-de-prueba-implementados-en-cada-clase-de-prueba-del-paso-anterior-comentando-las-modificaciones-realizadas-en-el-código-de-cada-clase)
   7. [Unificación de ramas](#7-unificar-el-contenido-de-las-ramas-en-la-rama-main)
-  8. [Cobertura de pruebas con EclEmma](#8-estudiar-la-covertura-del-conjunto-total-de-pruebas-implementadas)
+  8. [Cobertura de pruebas con EclEmma](#8-estudiar-la-cobertura-del-conjunto-total-de-pruebas-implementadas)
 - [Entregables](#entregables)
 - [Evaluación](#evaluación)
 
@@ -89,7 +89,7 @@ flowchart TB
 classDef test fill:#ffcccc, stroke:#ff0000, stroke-width:2px;
 classDef impl fill:#ccffcc, stroke:#00ff00, stroke-width:2px;
 ```
-Las clases marcadas en color rojo son auqellas que son objeto de las pruebas unitarias en esta práctica y la marcada de color verde representa un clase que actúa como doble necesaria para la ejecución de pruebas unitarias.
+Las clases marcadas en color rojo son aquellas que son objeto de las pruebas unitarias en esta práctica y la marcada de color verde representa un clase que actúa como doble necesaria para la ejecución de pruebas unitarias.
 
 ## Dependencias entre clases bajo prueba
 
@@ -176,15 +176,15 @@ classDiagram
     classDef impl fill:#ccffcc, stroke:#00ff00, stroke-width:2px;
 
 ```
-Las clases marcadas de color rojo son auqellas que son objeto de las pruebas unitarias en esta práctica y la marcada de color verde representa un clase que actúa como doble necesaria para la ejecución de pruebas unitarias.
+Las clases marcadas de color rojo son aquellas que son objeto de las pruebas unitarias en esta práctica y la marcada de color verde representa un clase que actúa como doble necesaria para la ejecución de pruebas unitarias.
 Es importante observar el uso de las interfaces para aislar (abstraer) las dependencias de otras clases y favorecer el sistema de pruebas. 
 
 ---
 
 ## Previo
-- Crear un respositorio privado de **GitHub** con el nombre CalSo-25-26-P2
+- Crear un repositorio privado de **GitHub** con el nombre CalSo-25-26-P2
 - Crear un **README.md** que indique el **nombre, apellidos y correo um** de los miembros del proyecto.
-- Crear una rama para cada uno de los miembros identificada por siguiente secuencia: *inicialesNombreApellidos_P2*. De este modo se tendrán tres ramas (main, ABC_P2 y DEF_P2). Cada miembro trabajará en su rama y antes de la entrega se realizará un Pull Request (PR) desde sub rama personal a la rama main.
+- Crear una rama para cada uno de los miembros identificada por siguiente secuencia: *inicialesNombreApellidos_P2*. De este modo se tendrán tres ramas (main, ABC_P2 y DEF_P2). Cada miembro trabajará en su rama y antes de la entrega se realizará un Pull Request (PR) desde subrama personal a la rama main.
   
   ```mermaid
   flowchart TB
@@ -228,21 +228,21 @@ Observese que para las pruebas unitarias de `GetCoursesBySubjectAndLevelUseCase`
 
 ---
 
-### 1. Establecer el repositorio de versiones en un repositorio privado de GitHub del coordinador, establecer las ramas inidicadas en el apartado "Previo" e invitar al profesor.
-### 2. Desarrollar los casos del prueba que no se encuentren implementados de las clases del dominio marcadas.
+### 1. Establecer el repositorio de versiones en un repositorio privado de GitHub del coordinador, establecer las ramas indicadas en el apartado "Previo" e invitar al profesor.
+### 2. Desarrollar los casos de prueba que no se encuentren implementados de las clases del dominio marcadas.
 Se ha de dividir el trabajo entre los dos miembros del grupo de forma balanceada y seguir la dinámica de trabajo descrita en el apartado **"Previo"**. Se recuerda que cada miembro del grupo debe trabajar en su rama y hacer un commit después de la implementación de cada test.
 ### 3. Documentar en el archivo README.md los errores detectados por los casos de prueba implementados en cada clase de prueba del paso anterior, comentando las modificaciones realizadas en el código de cada clase.
 Cada miembro trabajará en su rama con su propia versión del README.md (que será la misma para ambos inicialmente). Este apartado se puede realizar incorporando capturas, documentando textualmente o mediante una combinación de ambas.
-### 4.Implementar el stub (doble) de la clase `CourseRepository` ya que no disponemos de la implementación final del repositorio.
-El única función de este stub es la de servir de apoyo para realizar las pruebas de la clase `GetCoursesBySubjectAndLevelUseCase`, su implementación se desarrolla en su paquete asociado, según la arquitectura seleccionada, pero en la carpeta de test. De este modo mantendremos separados las clases de fuentes de aquelas que sólo tienen una función de prueba. Se hace contar que ese stub debe implementar el contrato establecido en la interface `ICourseRepository`y debe ser una simplificación de carácter artificia de dicho funcionamiento (no una implementación exacta). 
-Este apartado se debe realizar conjuntamente por ambos miembros pero cada uno de eloos realizará sus commits y push request a sus respectivas ramas.
+### 4. Implementar el stub (doble) de la clase `CourseRepository` ya que no disponemos de la implementación final del repositorio.
+La única función de este stub es la de servir de apoyo para realizar las pruebas de la clase `GetCoursesBySubjectAndLevelUseCase`, su implementación se desarrolla en su paquete asociado, según la arquitectura seleccionada, pero en la carpeta de test. De este modo mantendremos separados las clases de fuentes de aquelas que sólo tienen una función de prueba. Se hace contar que ese stub debe implementar el contrato establecido en la interface `ICourseRepository`y debe ser una simplificación de carácter artificial de dicho funcionamiento (no una implementación exacta). 
+Este apartado se debe realizar conjuntamente por ambos miembros pero cada uno de ellos realizará sus commits y push request a sus respectivas ramas.
 ### 5. Implementar los casos de prueba de las clases `CourseByRatingComparator`y `GetCoursesBySubjectAndLevelUseCase`que se encuentren sin implementar en su clase de prueba.
-Los miembros del grupo realizarán la implentación de los casos de prueba de forma equiibrada y realizarán los commits y push a sus respectivas ramas.
+Los miembros del grupo realizarán la implementación de los casos de prueba de forma equilibrada y realizarán los commits y push a sus respectivas ramas.
 ### 6. Documentar en el archivo README.md los errores detectados por los casos de prueba implementados en cada clase de prueba del paso anterior, comentando las modificaciones realizadas en el código de cada clase.
 Cada miembro trabajará en su rama con su propia versión del README.md (que será la misma para ambos inicialmente). Este apartado se puede realizar incorporando capturas, documentando textualmente o mediante una combinación de ambas.
 ### 7 Unificar el contenido de las ramas en la rama main.
-### 8. Estudiar la covertura del conjunto total de pruebas implementadas
-Documentar en el README.md de la rama main la cobertura objetida por el plugin **EclEmma Java Code Coverage 3.1.10** con el total de las pruebas desarrolladas. Realizar una reflexión de cómo se podría mejorar la covertura, si fuera necesario.
+### 8. Estudiar la cobertura del conjunto total de pruebas implementadas
+Documentar en el README.md de la rama main la cobertura obtenida por el plugin **EclEmma Java Code Coverage 3.1.10** con el total de las pruebas desarrolladas. Realizar una reflexión de cómo se podría mejorar la cobertura, si fuera necesario.
 
 ---
 
@@ -256,7 +256,7 @@ Documentar en el README.md de la rama main la cobertura objetida por el plugin *
 
 ## Evaluación
 
-La evaluación se realilzará de forma individual y colectiva y podrá sufrir modificaciones en función de la participación de los miembros del grupo, el reparto de las tareas de la práctica y/o la configuración del repositorio (privado, acceso profesor...)
+La evaluación se realizará de forma individual y colectiva y podrá sufrir modificaciones en función de la participación de los miembros del grupo, el reparto de las tareas de la práctica y/o la configuración del repositorio (privado, acceso del profesor...)
 
 --
 
