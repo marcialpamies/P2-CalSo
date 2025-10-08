@@ -4,6 +4,28 @@
 **Curso 2025/2026 – Calidad del Software**
 
 ---
+# Índice
+
+- [Objetivos](#objetivos)
+- [Entorno de trabajo](#entorno-de-trabajo)
+  - [Nota importante](#nota-importante)
+- [Contexto](#contexto)
+- [Arquitectura del ejercicio](#arquitectura-del-ejercicio)
+- [Dependencias entre clases bajo prueba](#dependencias-entre-clases-bajo-prueba)
+- [Previo](#previo)
+- [Ejercicios propuestos](#ejercicios-propuestos)
+  1. [Repositorio GitHub y ramas](#1-establecer-el-repositorio-de-versiones-en-un-repositorio-privado-de-github-del-coordinador-establecer-las-ramas-inidicadas-en-el-apartado-previo-e-invitar-al-profesor)
+  2. [Casos de prueba del dominio](#2-desarrollar-los-casos-del-prueba-que-no-se-encuentren-implementados-de-las-clases-del-dominio-marcadas)
+  3. [Documentación de errores en README.md (dominio)](#3-documentar-en-el-archivo-readmemd-los-errores-detectados-por-los-casos-de-prueba-implementados-en-cada-clase-de-prueba-del-paso-anterior-comentando-las-modificaciones-realizadas-en-el-código-de-cada-clase)
+  4. [Implementación del Stub `CourseRepository`](#4implementar-el-stub-doble-de-la-clase-courserepository-ya-que-no-disponemos-de-la-implementación-final-del-repositorio)
+  5. [Casos de prueba `CourseByRatingComparator` y `GetCoursesBySubjectAndLevelUseCase`](#5-implementar-los-casos-de-prueba-de-las-clases-coursebyratingcomparatory-getcoursesbysubjectandlevelusecaseque-se-encuentren-sin-implementar-en-su-clase-de-prueba)
+  6. [Documentación de errores en README.md (aplicación)](#6-documentar-en-el-archivo-readmemd-los-errores-detectados-por-los-casos-de-prueba-implementados-en-cada-clase-de-prueba-del-paso-anterior-comentando-las-modificaciones-realizadas-en-el-código-de-cada-clase)
+  7. [Unificación de ramas](#7-unificar-el-contenido-de-las-ramas-en-la-rama-main)
+  8. [Cobertura de pruebas con EclEmma](#8-estudiar-la-covertura-del-conjunto-total-de-pruebas-implementadas)
+- [Entregables](#entregables)
+- [Evaluación](#evaluación)
+
+---
 
 ## Objetivos
 
