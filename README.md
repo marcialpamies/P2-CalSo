@@ -30,7 +30,7 @@
 ## Objetivos
 
 - Definir y ejecutar **pruebas unitarias con JUnit 5** en Eclipse.  
-- Emplear **stubs y mocks (Mockito)** para manejar dependencias entre clases.  
+- Emplear **stubs** para manejar dependencias entre clases.  
 - Analizar la **cobertura de pruebas con EclEmma** en Eclipse.  
 - Aplicar un enfoque de **arquitectura hexagonal** para facilitar la estructura de las pruebas.  
 
