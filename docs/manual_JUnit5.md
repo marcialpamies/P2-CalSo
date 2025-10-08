@@ -200,7 +200,7 @@ Cada prueba debe probar **una única unidad de comportamiento** con un escenario
 
 Consejos:
 
-- Nombres descriptivos: estilo `given_X_when_Y_then_Z`.  
+- Nombres descriptivos: estilo `test_given_X_when_Y_then_Z`.  
 - Sólo una afirmación principal (`assert`) si es posible. Si necesitas varias afirmaciones relacionadas, usa `assertAll`.  
 - No depender del orden de ejecución.  
 - No compartir estado mutable entre tests salvo que se restablezca en `@BeforeEach`.
@@ -209,14 +209,14 @@ Ejemplos:
 
 ```java
 @Test
-void given_two_positive_numbers_when_add_then_return_sum() {
+void test_given_two_positive_numbers_when_add_then_return_sum() {
     Calculator calc = new Calculator();
     int result = calc.add(2, 3);
     assertEquals(5, result);
 }
 
 @Test
-void given_divisor_zero_when_divide_then_throw_exception() {
+void test_given_divisor_zero_when_divide_then_throw_exception() {
     Calculator calc = new Calculator();
     assertThrows(ArithmeticException.class, () -> calc.divide(5, 0));
 }
@@ -227,15 +227,16 @@ void given_divisor_zero_when_divide_then_throw_exception() {
 Reusar pruebas para múltiples conjuntos de datos:
 
 ```java
-@ParameterizedTest
+@ParameterizedTest(name = "test_given_{0}_when_toUpperCase_then_{1}")
 @CsvSource({
   "hello, HELLO",
   "world, WORLD",
   "JUnit, JUNIT"
 })
-void toUpperCase_should_convert_to_upper(String input, String expected) {
+void test_given_input_when_toUpperCase_then_returns_expected(String input, String expected) {
     assertEquals(expected, input.toUpperCase());
 }
+
 ```
 
 Con `@MethodSource` para situaciones más complejas:
@@ -255,7 +256,7 @@ static Stream<Arguments> provideNumbersForIsEven() {
 
 @ParameterizedTest
 @MethodSource("provideNumbersForIsEven")
-void isEven_should_return_expected(int number, boolean expected) {
+void test_given_an_even_number_when_isEven_then_return_expected(int number, boolean expected) {
     assertEquals(expected, MyUtils.isEven(number));
 }
 ```
@@ -351,7 +352,7 @@ void given_divisor_zero_when_divide_then_throw_arithmeticException() {
 
 ```java
 @Test
-void given_null_name_when_createUser_then_throw_illegalArgumentException() {
+void test_given_null_name_when_createUser_then_throw_illegalArgumentException() {
     assertThrows(IllegalArgumentException.class, () -> new User(null, "correo@test.com"));
 }
 ```
@@ -364,7 +365,7 @@ Se usa `assertDoesNotThrow`, pasando el bloque de código a verificar.
 
 ```java
 @Test
-void given_valid_numbers_when_divide_then_not_throw_exception() {
+void test_given_valid_numbers_when_divide_then_not_throw_exception() {
     Calculator calc = new Calculator();
     assertDoesNotThrow(() -> calc.divide(10, 2));
 }
@@ -374,7 +375,7 @@ void given_valid_numbers_when_divide_then_not_throw_exception() {
 
 ```java
 @Test
-void given_valid_name_when_createUser_then_not_throw_exception() {
+void test_given_valid_name_when_createUser_then_not_throw_exception() {
     assertDoesNotThrow(() -> new User("Ana", "ana@test.com"));
 }
 ```
@@ -382,7 +383,7 @@ void given_valid_name_when_createUser_then_not_throw_exception() {
 ### 6.3 Buenas prácticas
 
 1. Nombres claros de los tests: deben indicar tanto la condición de entrada como la expectativa de excepción.
-   - Ejemplo: `given_nullName_when_createUser_then_throwIllegalArgumentException`.
+   - Ejemplo: `test_given_nullName_when_createUser_then_throwIllegalArgumentException`.
 
 2. Una única expectativa por prueba: no mezclar casos donde se espera excepción y donde no en el mismo método de test.
 
@@ -407,7 +408,7 @@ Todos los métodos de aserto de JUnit aceptan, como primer argumento opcional, u
 
 ```java
 @Test
-void given_two_numbers_when_add_then_return_sum() {
+void test_given_two_numbers_when_add_then_return_sum() {
     Calculator calc = new Calculator();
     int result = calc.add(2, 3);
     assertEquals(5, result, "La suma de 2 + 3 debería ser 5");
@@ -418,7 +419,7 @@ void given_two_numbers_when_add_then_return_sum() {
 
 ```java
 @Test
-void given_new_user_when_created_then_should_be_active() {
+void test_given_new_user_when_created_then_should_be_active() {
     User u = new User("Ana", "ana@test.com");
     assertTrue(u.isActive(), "Un nuevo usuario debe crearse en estado activo");
 }
@@ -428,7 +429,7 @@ void given_new_user_when_created_then_should_be_active() {
 
 ```java
 @Test
-void given_invalid_email_when_createUser_then_throw_exception() {
+void test_given_invalid_email_when_createUser_then_throw_exception() {
     assertThrows(IllegalArgumentException.class,
         () -> new User("Ana", "correo_inválido"),
         "Debe lanzarse IllegalArgumentException si el email no es válido"
@@ -440,7 +441,7 @@ void given_invalid_email_when_createUser_then_throw_exception() {
 
 ```java
 @Test
-void given_person_when_created_then_válidate_fields() {
+void test_given_person_when_created_then_válidate_fields() {
     Person p = new Person("Juan", 30);
     assertAll("válidar datos de la persona",
         () -> assertEquals("Juan", p.getName(), "El nombre debe ser Juan"),
