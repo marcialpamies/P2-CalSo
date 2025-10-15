@@ -1,9 +1,5 @@
 # Especificación funcional
 
----
-
-> **Propósito**: permitir que el programador diseñe los tests **sin leer el código**, utilizando pre/postcondiciones, entradas, salidas y reglas de negocio.
-
 ## 1. `Rating` (Value Object)
 **Propósito.** Representar una valoración numérica con **1 decimal**. El constructor privado normaliza la escala; la fábrica valida y construye.
 
@@ -15,10 +11,9 @@
 ### 1.2 `static Rating of(double raw)`
 - **Entrada:** `raw` (double).  
 - **Salida:** `Rating` con `scale=1`.  
-- **Comportamiento actual del código:**  
-  - Crea un `Rating` si `raw < 0` **o** `raw <= 5.1` (condición con `||`).  
-  - Lanza `IllegalArgumentException` solo si `raw > 5.1`.  
-  - **Desviación conocida (bug intencionado):** Se aceptan valores **negativos** y el límite superior es **5.1** en vez de **5.0**. Los tests deben detectarlo.
+- **Comportamiento**:  
+  - Crea un `Rating` si `raw >= 0.0` y `raw <= 5.0`.  
+  - Lanza `IllegalArgumentException` si `raw > 5.0` o `raw < 0`.  
 - **Postcondiciones esperadas por diseño:**  
   - `asBigDecimal().scale() == 1`.  
   - (Negocio deseado) `0.0 <= asDouble() <= 5.0` y redondeo HALF_UP a 1 decimal.  
@@ -40,10 +35,8 @@
 **Firma:** `public record Course(String id, String subject, Level level, Rating rating, boolean active)`  
 **Campos:** `id`, `subject`, `level`, `rating`, `active`.
 
-- **Comportamiento actual del código:** Es un **record** sin validaciones.  
 - **Invariantes deseados (a comprobar con tests):**  
   - `id` y `subject` no vacíos; `rating` no nulo; `level` ∈ {`BEGINNER`,`INTERMEDIATE`,`ADVANCED`}.  
-  - **Nota:** El código **no** valida estos invariantes; cualquier validación debe ser externa o de tests.
 
 ---
 
@@ -70,14 +63,13 @@
 
 ### 5.2 `ITeacherRepository#findTopByCourseAndShiftOrderedByRatingDesc(String courseId, String shift)`
 - **Salida:** `Optional<Teacher>`.  
-- **Reglas de negocio esperadas:** Filtrar por curso y turno; ordenar por rating desc; en empate, `id` menor. *(No hay implementación en el código actual).*
+- **Reglas de negocio esperadas:** Filtrar por curso y turno; ordenar por rating desc; en empate, `id` menor.
 
 ---
 
 ## 6. Comparador de cursos por rating (Aplicación)
 ### 6.1 `CourseByRatingComparator implements Comparator<Course>`
-- **Firma:** `int compare(Course a, Course b)`  
-- **Comportamiento actual del código:** **Ordena por rating en orden ASCENDENTE** (usa `a.rating().asBigDecimal().compareTo(b.rating().asBigDecimal())`).  
+- **Firma:** `int compare(Course a, Course b)`  .  
 
 ---
 
@@ -97,7 +89,7 @@
 ## 8. Adaptador inbound (presentación / orquestación)
 ### 8.1 `GetCoursesBySubjectAndLevelService`
 - **Construcción:** Recibe un `ICourseRepository` y compone el **caso de uso** internamente (`new GetCoursesBySubjectAndLevelUseCase(repository)`).  
-- **Operación:** `getCourses(subject, level)` → delega en `useCase.execute`.  
+- **Operación:** `getCourses(subject, level)` → delega en `useCase.execute`.
 - **Acoplamiento:**  
   - Débil hacia el *puerto* (`IGetCoursesBySubjectAndLevel`).  
   - **Fuerte** hacia la implementación concreta del use case (lo instancia).  
