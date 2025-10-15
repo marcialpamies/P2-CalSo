@@ -33,7 +33,7 @@ class TeacherTest {
     }
 
     @Test
-    void test_given_teacher_with_same_name_but_different_id_when_equals_then_return_true_due_to_bug() {
+    void test_given_teacher_with_same_name_but_different_id_when_equals_then_return_false() {
         fail("Sin implementar todavía");
     }
 
@@ -54,7 +54,7 @@ class TeacherTest {
 
     // === HashCode básico ===
     @Test
-    void test_given_teachers_with_same_name_but_different_id_when_hashCode_then_return_equal_due_to_bug() {
+    void test_given_teachers_with_same_name_but_different_id_when_hashCode_then_return_not_equals() {
         fail("Sin implementar todavía");
     }
 
@@ -65,7 +65,7 @@ class TeacherTest {
 
    // === Contrato equals/hashCode ===
     @Test
-    void test_given_two_teachers_with_same_name_when_equals_then_they_should_be_in_same_hashSet_bucket_due_to_bug() {
+    void test_given_two_teachers_with_same_name_when_equals_then_they_should_be_in_different_hashSet_bucket() {
         fail("Sin implementar todavía");
     }
 	
